@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Дмитрий и Дарья | Приглашение на свадьбу</title>
+    <!-- Zapfino устанавливается через системный шрифт (macOS) + fallback Great Vibes из Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: #fdf9f7;
+            color: #4e3b3c;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" opacity="0.12"><defs><radialGradient id="a" cx="30%" cy="30%" r="70%"><stop offset="0%" stop-color="%23f9e6e2"/><stop offset="100%" stop-color="%23fdf5f2"/></radialGradient></defs><rect width="400" height="400" fill="url(%23a)"/><circle cx="70" cy="60" r="30" fill="%23f5d5cc" opacity="0.6"/><circle cx="320" cy="90" r="45" fill="%23fbe2db" opacity="0.7"/><circle cx="200" cy="220" r="70" fill="%23f8ddd7" opacity="0.5"/><circle cx="340" cy="300" r="40" fill="%23f5cfc4" opacity="0.6"/><circle cx="50" cy="330" r="35" fill="%23fae0d7" opacity="0.7"/><path d="M110 140 Q130 110 150 140 T190 130" stroke="%23edd2c8" fill="none" stroke-width="4" opacity="0.5"/><path d="M250 260 Q270 230 290 260 T330 250" stroke="%23e8c7bb" fill="none" stroke-width="4" opacity="0.5"/></svg>');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Слайды – каждая секция как отдельный слайд */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 3rem 1.5rem;
+            position: relative;
+        }
+
+        /* Главный шрифт для заголовков – Zapfino с fallback */
+        .zapfino {
+            font-family: 'Zapfino', 'Great Vibes', cursive;
+            font-weight: 400;
+        }
+
+        h1, h2 {
+            font-family: 'Zapfino', 'Great Vibes', cursive;
+            font-weight: 400;
+            color: #b4846c;
+        }
+
+        /* --- Слайд 1 --- */
+        .slide-1 h1 {
+            font-size: clamp(3.5rem, 12vw, 7rem);
+            line-height: 1.2;
+            text-shadow: 2px 2px 12px rgba(180,132,108,0.2);
+            margin-bottom: 0.5rem;
+        }
+
+        .date-big {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            letter-spacing: 4px;
+            color: #8b6b6b;
+            margin-top: 1rem;
+            background: rgba(255,250,248,0.8);
+            backdrop-filter: blur(5px);
+            padding: 0.5rem 2rem;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        /* --- Слайд 2 (таймер) --- */
+        .timer-box {
+            background: rgba(255, 245, 241, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 3rem 2rem;
+            width: 100%;
+            max-width: 750px;
+            box-shadow: 0 25px 45px rgba(160, 110, 90, 0.1);
+            border: 1px solid #f4ded6;
+        }
+
+        .timer-grid {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .timer-item {
+            background: white;
+            padding: 1.8rem 1.2rem;
+            border-radius: 24px;
+            min-width: 90px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.04);
+            text-align: center;
+            border: 1px solid #fbe9e4;
+        }
+
+        .timer-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #b4846c;
+        }
+
+        .timer-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #8b7b7b;
+            margin-top: 0.3rem;
+        }
+
+        /* --- Слайд 3 --- */
+        .photo-row {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .main-photo {
+            width: 250px;
+            height: 250px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #f5d5cc, #e7b8aa);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            margin-bottom: 1.5rem;
+        }
+
+        .small-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fbe2db, #ecc9bb);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+            margin: 0 auto 0.5rem;
+        }
+
+        .small-photo-caption {
+            font-family: 'Zapfino', 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: #6d4c41;
+        }
+
+        /* --- Слайд 4 (календарь и адреса) --- */
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            max-width: 450px;
+            margin: 2rem auto;
+            background: rgba(255,250,248,0.9);
+            padding: 1.5rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+
+        .calendar .day {
+            padding: 0.8rem 0.3rem;
+            border-radius: 15px;
+            font-weight: 600;
+            color: #6d4c41;
+            background: #fff5f2;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .calendar .day.heart {
+            background: #b4846c;
+            color: white;
+            position: relative;
+        }
+
+        .calendar .day.heart::after {
+            content: '❤️';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            font-size: 1rem;
+        }
+
+        .split-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2.5rem 0 1.5rem;
+        }
+
+        .split-line .line {
+            flex: 1;
+            height: 2px;
+            background: #e0c8c0;
+        }
+
+        .split-line .hearts {
+            margin: 0 15px;
+            color: #b4846c;
+            font-size: 1.5rem;
+        }
+
+        .address-dual {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .address-box {
+            flex: 1 1 250px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(5px);
+            padding: 1.8rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.05);
+            border: 1px solid #f3e1d9;
+        }
+
+        /* --- Дресс-код --- */
+        .color-palette {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .color-heart {
+            width: 40px;
+            height: 40px;
+            background: #DABDAB;
+            border-radius: 50% 50% 0 0;
+            transform: rotate(-45deg);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        /* --- Анкета --- */
+        .rsvp-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            padding: 3rem 2.5rem;
+            border-radius: 35px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.05);
+            border: 1px solid #f3e1d9;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #5d4b4b;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 1px solid #e9cec4;
+            border-radius: 30px;
+            font-family: 'Raleway', sans-serif;
+            background: #fef9f7;
+            outline: none;
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .radio-group label, .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        .btn {
+            background: #b4846c;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 500;
+            width: 100%;
+            margin-top: 1rem;
+            box-shadow: 0 10px 22px rgba(180,132,108,0.3);
+        }
+
+        .btn:hover {
+            background: #9b6b5a;
+        }
+
+        .form-feedback {
+            text-align: center;
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+
+        /* --- Карты --- */
+        .map-container {
+            width: 100%;
+            max-width: 700px;
+            margin: 2rem auto;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.08);
+        }
+
+        iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+        }
+
+        /* --- Последний слайд --- */
+        .heart-outline {
+            font-size: 5rem;
+            color: transparent;
+            -webkit-text-stroke: 2px #b4846c;
+        }
+
+        @media (max-width: 600px) {
+            .timer-item {
+                min-width: 65px;
+                padding: 1rem 0.5rem;
+            }
+            .calendar {
+                font-size: 0.8rem;
+                padding: 1rem;
+            }
+            .rsvp-form {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Слайд 1 -->
+        <section>
+            <h1 class="zapfino" style="font-size: clamp(4rem, 14vw, 8rem);">Дмитрий<br><span style="font-size: 0.5em; display: block; font-family: 'Playfair Display', serif; font-style: italic; color: #a9857a;">&</span>Дарья</h1>
+            <div class="date-big">28.08.2026</div>
+        </section>
+
+        <!-- Слайд 2 (таймер) -->
+        <section>
+            <div class="timer-box">
+                <h2 style="font-size: 2.8rem; margin-bottom: 0.5rem;">28.08.2026</h2>
+                <p style="font-size: 1.3rem; color: #8b6b6b;">13:00</p>
+                <h3 style="font-family: 'Playfair Display', serif; color: #6d4c41; margin-top: 2rem;">До торжества осталось</h3>
+                <div class="timer-grid">
+                    <div class="timer-item"><span class="timer-number" id="days">00</span><div class="timer-label">дней</div></div>
+                    <div class="timer-item"><span class="timer-number" id="hours">00</span><div class="timer-label">часов</div></div>
+                    <div class="timer-item"><span class="timer-number" id="minutes">00</span><div class="timer-label">минут</div></div>
+                    <div class="timer-item"><span class="timer-number" id="seconds">00</span><div class="timer-label">секунд</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Слайд 3 (приветствие и фото) -->
+        <section>
+            <div style="max-width: 650px;">
+                <p style="font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #6d4c41; margin-bottom: 1.5rem;">Дорогие гости!</p>
+                <p style="font-size: 1.2rem; color: #5d4b4b; margin-bottom: 2rem;">Мы будем рады разделить с вами этот особенный день. Ваша поддержка и любовь значат для нас очень много.<br>Приглашаем вас присоединиться к нашему празднику любви, радости и счастья.</p>
+                <div class="main-photo" style="margin: 0 auto 2rem;"></div>
+                <div style="display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;">
+                    <div>
+                        <div class="small-photo"></div>
+                        <div class="small-photo-caption">Дмитрий</div>
+                    </div>
+                    <div>
+                        <div class="small-photo"></div>
+                        <div class="small-photo-caption">Дарья</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Слайд 4 (календарь + адреса) -->
+        <section>
+            <div style="max-width: 650px; width: 100%;">
+                <div class="calendar">
+                    <div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day">27</div>
+                    <div class="day heart">28</div><div class="day">29</div><div class="day">30</div>
+                </div>
+                <div class="split-line">
+                    <div class="line"></div>
+                    <div class="hearts">❤️</div>
+                    <div class="line"></div>
+                </div>
+                <div class="address-dual">
+                    <div class="address-box">
+                        <p style="font-weight: 600; color: #b4846c;">Регистрация</p>
+                        <p>г. Саранск<br>ул. Коммунистическая, 61</p>
+                        <p style="font-weight: bold; margin-top: 0.5rem;">13:00</p>
+                    </div>
+                    <div class="address-box">
+                        <p style="font-weight: 600; color: #b4846c;">Банкет</p>
+                        <p>г. Саранск<br>ул. Строительная, д. 15</p>
+                        <p style="font-weight: bold; margin-top: 0.5rem;">16:00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Слайд 5 (Дресс-код) -->
+        <section>
+            <h2 style="font-size: 3rem;">Дресс-код</h2>
+            <div style="max-width: 500px; margin: 2rem auto; text-align: left;">
+                <p style="font-weight: 600;">Девушки:</p>
+                <p>Нам будет особенно приятно видеть Вас в нарядах нежной цветовой гаммы. Будем признательны, если в белом будет только невеста.</p>
+                <p style="font-weight: 600; margin-top: 1.2rem;">Мужчины:</p>
+                <p>Классический образ.</p>
+            </div>
+            <div class="color-palette">
+                <div class="color-heart" style="background: #DABDAB;"></div>
+                <div class="color-heart" style="background: #FEFCDD;"></div>
+                <div class="color-heart" style="background: #DFEED4;"></div>
+                <div class="color-heart" style="background: #E6E6FA;"></div>
+                <div class="color-heart" style="background: #FDDDE6;"></div>
+                <div class="color-heart" style="background: #DDEEFF;"></div>
+            </div>
+        </section>
+
+        <!-- Слайд 6 (Анкета) -->
+        <section>
+            <h2 style="font-size: 3rem; margin-bottom: 0.5rem;">Анкета</h2>
+            <p style="margin-bottom: 2rem; color: #6d5d5d;">Пожалуйста, заполните форму, чтобы мы могли учесть все детали и сделать праздник комфортным для Вас.</p>
+            <div class="rsvp-form">
+                <form id="rsvpForm">
+                    <div class="form-group">
+                        <label>Имя и фамилия *</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Подтверждение присутствия *</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="attendance" value="Приду" required> Приду</label>
+                            <label><input type="radio" name="attendance" value="Не смогу прийти"> Не смогу прийти</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Что вы будете пить?</label>
+                        <div class="checkbox-group" id="drinksGroup">
+                            <label><input type="checkbox" name="drink" value="Шампанское"> Шампанское</label>
+                            <label><input type="checkbox" name="drink" value="Вино белое"> Вино белое</label>
+                            <label><input type="checkbox" name="drink" value="Вино красное"> Вино красное</label>
+                            <label><input type="checkbox" name="drink" value="Водка"> Водка</label>
+                            <label><input type="checkbox" name="drink" value="Горячительный напиток ручной работы"> Горячительный напиток ручной работы</label>
+                            <label><input type="checkbox" name="drink" value="Без алкоголя"> Без алкоголя</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Ко скольки мы будем Вас ждать?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="arrival" value="Приду на регистрацию к 12:45"> Приду на регистрацию к 12:45</label>
+                            <label><input type="radio" name="arrival" value="Подойду на банкет к 15:45"> Подойду на банкет к 15:45</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">ОТПРАВИТЬ ОТВЕТ</button>
+                    <div class="form-feedback" id="formFeedback"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Слайд 7 (Место проведения) -->
+        <section>
+            <h2 style="font-size: 3rem;">Место проведения</h2>
+            <div style="max-width: 700px; width: 100%;">
+                <p style="font-weight: 600; color: #b4846c; margin-bottom: 1rem;">Регистрация: г. Саранск, ул. Коммунистическая, 61</p>
+                <div class="map-container">
+                    <iframe src="https://yandex.ru/map-widget/v1/?ll=45.1840%2C54.1870&z=16&pt=45.1840,54.1870,pm2rdl&l=map"></iframe>
+                </div>
+                <p style="font-weight: 600; color: #b4846c; margin: 2rem 0 1rem;">Банкет: г. Саранск, ул. Строительная, 15</p>
+                <div class="map-container">
+                    <iframe src="https://yandex.ru/map-widget/v1/?ll=45.1740%2C54.1800&z=16&pt=45.1740,54.1800,pm2rdl&l=map"></iframe>
+                </div>
+                <a href="https://yandex.ru/maps/?rtext=54.1870,45.1840~54.1800,45.1740&rtt=auto" target="_blank" class="btn" style="display: inline-block; text-align: center; text-decoration: none; margin-top: 2rem; width: auto; padding: 1rem 3rem;">ОТКРЫТЬ МАРШРУТ</a>
+            </div>
+        </section>
+
+        <!-- Слайд 8 (финал) -->
+        <section>
+            <div class="heart-outline" style="font-size: 5rem; margin-bottom: 1.5rem;">♡</div>
+            <p style="font-family: 'Playfair Display', serif; font-size: 1.6rem; color: #6d4c41; max-width: 500px; margin: 0 auto 1.5rem;">Наше счастье станет полным только в окружении самых родных людей.<br>До встречи на свадьбе!</p>
+            <h1 class="zapfino" style="font-size: 3.5rem;">Дмитрий и Дарья</h1>
+        </section>
+    </div>
+
+    <script>
+        (function() {
+            // Таймер до 28.08.2026 13:00
+            const wedding = new Date('2026-08-28T13:00:00').getTime();
+            function updateTimer() {
+                const now = new Date().getTime();
+                const dist = wedding - now;
+                if (dist < 0) {
+                    ['days','hours','minutes','seconds'].forEach(id => document.getElementById(id).innerText = '00');
+                    return;
+                }
+                const d = Math.floor(dist / (1000*60*60*24));
+                const h = Math.floor((dist % (86400000)) / (3600000));
+                const m = Math.floor((dist % 3600000) / 60000);
+                const s = Math.floor((dist % 60000) / 1000);
+                document.getElementById('days').innerText = d < 10 ? '0'+d : d;
+                document.getElementById('hours').innerText = h < 10 ? '0'+h : h;
+                document.getElementById('minutes').innerText = m < 10 ? '0'+m : m;
+                document.getElementById('seconds').innerText = s < 10 ? '0'+s : s;
+            }
+            setInterval(updateTimer, 1000);
+            updateTimer();
+
+            // Отправка анкеты
+            const form = document.getElementById('rsvpForm');
+            const feedback = document.getElementById('formFeedback');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const name = document.getElementById('name').value.trim();
+                const attendance = document.querySelector('input[name="attendance"]:checked');
+                const drinks = Array.from(document.querySelectorAll('input[name="drink"]:checked')).map(el => el.value);
+                const arrival = document.querySelector('input[name="arrival"]:checked');
+
+                if (!name || !attendance) {
+                    feedback.style.color = '#c0392b';
+                    feedback.innerText = 'Пожалуйста, заполните обязательные поля (имя и подтверждение).';
+                    return;
+                }
+
+                const data = {
+                    name,
+                    attendance: attendance.value,
+                    drinks: drinks.join(', ') || 'не выбрано',
+                    arrival: arrival ? arrival.value : 'не выбрано'
+                };
+
+                // ⚠️ ЗАМЕНИТЕ URL НА ВАШ GOOGLE APPS SCRIPT WEB APP URL
+                const scriptURL = 'https://script.google.com/macros/s/AKfycbz...your-web-app-url/exec';
+                
+                fetch(scriptURL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                })
+                .then(() => {
+                    feedback.style.color = '#27ae60';
+                    feedback.innerText = 'Спасибо! Ваш ответ отправлен.';
+                    form.reset();
+                })
+                .catch(() => {
+                    feedback.style.color = '#c0392b';
+                    feedback.innerText = 'Ошибка отправки. Попробуйте позже или свяжитесь с нами.';
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
